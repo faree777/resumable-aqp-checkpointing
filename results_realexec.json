@@ -1,0 +1,236 @@
+{
+  "1. naive (name-based)": {
+    "corrupted": 9,
+    "watched": 10,
+    "recomputed": 7,
+    "cells": 25,
+    "per_session": [
+      {
+        "session": "A: aliasing + in-place write",
+        "corrupted": 2,
+        "recomputed": 2,
+        "n_cells": 6,
+        "detail": [
+          [
+            "total",
+            "112.0",
+            "18.0"
+          ],
+          [
+            "report",
+            "'total=112.0'",
+            "'total=18.0'"
+          ]
+        ]
+      },
+      {
+        "session": "B: container item assignment",
+        "corrupted": 2,
+        "recomputed": 1,
+        "n_cells": 5,
+        "detail": [
+          [
+            "scaled",
+            "[3.0, 6.0, 9.0]",
+            "[10.0, 20.0, 30.0]"
+          ],
+          [
+            "peak",
+            "9.0",
+            "30.0"
+          ]
+        ]
+      },
+      {
+        "session": "C: attribute assignment",
+        "corrupted": 2,
+        "recomputed": 2,
+        "n_cells": 5,
+        "detail": [
+          [
+            "schedule",
+            "[0.5, 0.45, 0.405, 0.36450000000000005]",
+            "[0.01, 0.009000000000000001, 0.008100000000000001, 0.007290000000000001]"
+          ],
+          [
+            "final_lr",
+            "0.36450000000000005",
+            "0.007290000000000001"
+          ]
+        ]
+      },
+      {
+        "session": "D: mutating method call",
+        "corrupted": 1,
+        "recomputed": 1,
+        "n_cells": 5,
+        "detail": [
+          [
+            "mean_entry",
+            "15.0",
+            "105.0"
+          ]
+        ]
+      },
+      {
+        "session": "E: globals() indirection",
+        "corrupted": 2,
+        "recomputed": 1,
+        "n_cells": 4,
+        "detail": [
+          [
+            "flags",
+            "[False, True, True]",
+            "[False, False, False]"
+          ],
+          [
+            "n_flagged",
+            "2",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  "2. mutation-aware": {
+    "corrupted": 6,
+    "watched": 10,
+    "recomputed": 13,
+    "cells": 25,
+    "per_session": [
+      {
+        "session": "A: aliasing + in-place write",
+        "corrupted": 2,
+        "recomputed": 2,
+        "n_cells": 6,
+        "detail": [
+          [
+            "total",
+            "112.0",
+            "18.0"
+          ],
+          [
+            "report",
+            "'total=112.0'",
+            "'total=18.0'"
+          ]
+        ]
+      },
+      {
+        "session": "B: container item assignment",
+        "corrupted": 0,
+        "recomputed": 3,
+        "n_cells": 5,
+        "detail": []
+      },
+      {
+        "session": "C: attribute assignment",
+        "corrupted": 0,
+        "recomputed": 4,
+        "n_cells": 5,
+        "detail": []
+      },
+      {
+        "session": "D: mutating method call",
+        "corrupted": 2,
+        "recomputed": 3,
+        "n_cells": 5,
+        "detail": [
+          [
+            "n_entries",
+            "3",
+            "2"
+          ],
+          [
+            "mean_entry",
+            "76.66666666666667",
+            "105.0"
+          ]
+        ]
+      },
+      {
+        "session": "E: globals() indirection",
+        "corrupted": 2,
+        "recomputed": 1,
+        "n_cells": 4,
+        "detail": [
+          [
+            "flags",
+            "[False, True, True]",
+            "[False, False, False]"
+          ],
+          [
+            "n_flagged",
+            "2",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  "3. mutation-aware + replay-from-definition": {
+    "corrupted": 4,
+    "watched": 10,
+    "recomputed": 18,
+    "cells": 25,
+    "per_session": [
+      {
+        "session": "A: aliasing + in-place write",
+        "corrupted": 2,
+        "recomputed": 3,
+        "n_cells": 6,
+        "detail": [
+          [
+            "total",
+            "112.0",
+            "18.0"
+          ],
+          [
+            "report",
+            "'total=112.0'",
+            "'total=18.0'"
+          ]
+        ]
+      },
+      {
+        "session": "B: container item assignment",
+        "corrupted": 0,
+        "recomputed": 4,
+        "n_cells": 5,
+        "detail": []
+      },
+      {
+        "session": "C: attribute assignment",
+        "corrupted": 0,
+        "recomputed": 5,
+        "n_cells": 5,
+        "detail": []
+      },
+      {
+        "session": "D: mutating method call",
+        "corrupted": 0,
+        "recomputed": 5,
+        "n_cells": 5,
+        "detail": []
+      },
+      {
+        "session": "E: globals() indirection",
+        "corrupted": 2,
+        "recomputed": 1,
+        "n_cells": 4,
+        "detail": [
+          [
+            "flags",
+            "[False, True, True]",
+            "[False, False, False]"
+          ],
+          [
+            "n_flagged",
+            "2",
+            "0"
+          ]
+        ]
+      }
+    ]
+  }
+}

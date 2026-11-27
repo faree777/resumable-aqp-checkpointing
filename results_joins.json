@@ -1,0 +1,91 @@
+{
+  "sample_fraction": 0.1,
+  "rows": [
+    {
+      "k": 1,
+      "join": "PK-FK",
+      "total_pairs": 120000.0,
+      "both_kept": 0.012941666666666667,
+      "both_err": 0.016003309145214965,
+      "both_groups": 1,
+      "fulldim_kept": 0.10048333333333333,
+      "fulldim_err": 0.016003309145214965,
+      "fulldim_groups": 19,
+      "common_groups": 1
+    },
+    {
+      "k": 2,
+      "join": "many-to-many",
+      "total_pairs": 240000.0,
+      "both_kept": 0.0353625,
+      "both_err": 0.5709926752206619,
+      "both_groups": 3,
+      "fulldim_kept": 0.10048333333333333,
+      "fulldim_err": 0.3394115223827292,
+      "fulldim_groups": 20,
+      "common_groups": 3
+    },
+    {
+      "k": 4,
+      "join": "many-to-many",
+      "total_pairs": 480000.0,
+      "both_kept": 0.004204166666666667,
+      "both_err": 0.7386734150230839,
+      "both_groups": 7,
+      "fulldim_kept": 0.10048333333333333,
+      "fulldim_err": 0.6852276090433357,
+      "fulldim_groups": 21,
+      "common_groups": 7
+    },
+    {
+      "k": 8,
+      "join": "many-to-many",
+      "total_pairs": 960000.0,
+      "both_kept": 0.019491666666666668,
+      "both_err": 0.5134649088506519,
+      "both_groups": 14,
+      "fulldim_kept": 0.10048333333333333,
+      "fulldim_err": 0.33659914851003414,
+      "fulldim_groups": 21,
+      "common_groups": 14
+    },
+    {
+      "k": 16,
+      "join": "many-to-many",
+      "total_pairs": 1920000.0,
+      "both_kept": 0.0019296875,
+      "both_err": 1.0638546156620299,
+      "both_groups": 18,
+      "fulldim_kept": 0.10048333333333333,
+      "fulldim_err": 0.7938564996112532,
+      "fulldim_groups": 21,
+      "common_groups": 18
+    }
+  ],
+  "stratified": [
+    {
+      "k": 1,
+      "uniform_err": 0.758527293619288,
+      "strat_err": 0.12452692743789576,
+      "uniform_groups": 19,
+      "strat_groups": 19,
+      "rows_used": 3453
+    },
+    {
+      "k": 4,
+      "uniform_err": 0.7097990483872187,
+      "strat_err": 0.11266722006285897,
+      "uniform_groups": 21,
+      "strat_groups": 21,
+      "rows_used": 3453
+    },
+    {
+      "k": 16,
+      "uniform_err": 0.7097990483872341,
+      "strat_err": 0.1126672200628588,
+      "uniform_groups": 21,
+      "strat_groups": 22,
+      "rows_used": 3453
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "dataset": "KDD Cup 99 (10% subset), GROUP BY service",
+  "n_rows": 494021,
+  "n_groups": 66,
+  "real_skew_ratio": 281400.0,
+  "ladder": [
+    {
+      "budget": 5000,
+      "rows_resume": 5000,
+      "rows_scratch": 5000,
+      "err_resume": 2.067754717060869,
+      "err_scratch": 0.617004017205634,
+      "groups_covered": 46
+    },
+    {
+      "budget": 10000,
+      "rows_resume": 10000,
+      "rows_scratch": 15000,
+      "err_resume": 3.476693283262046,
+      "err_scratch": 1.3500099131811474,
+      "groups_covered": 56
+    },
+    {
+      "budget": 20000,
+      "rows_resume": 20000,
+      "rows_scratch": 35000,
+      "err_resume": 2.0408117718787713,
+      "err_scratch": 1.0603452404287295,
+      "groups_covered": 61
+    },
+    {
+      "budget": 40000,
+      "rows_resume": 40000,
+      "rows_scratch": 75000,
+      "err_resume": 1.5199450835071464,
+      "err_scratch": 1.9173793857219694,
+      "groups_covered": 63
+    },
+    {
+      "budget": 80000,
+      "rows_resume": 80000,
+      "rows_scratch": 155000,
+      "err_resume": 1.1552365764158676,
+      "err_scratch": 1.4112455077564214,
+      "groups_covered": 63
+    },
+    {
+      "budget": 160000,
+      "rows_resume": 160000,
+      "rows_scratch": 315000,
+      "err_resume": 0.9927191205398103,
+      "err_scratch": 0.8729929497252757,
+      "groups_covered": 63
+    }
+  ],
+  "uniform_vs_stratified": [
+    {
+      "budget": 5000,
+      "err_uniform": 0.5973023851310697,
+      "err_strat": 0.5048479652398365,
+      "cov_uniform": 49,
+      "cov_strat": 66
+    },
+    {
+      "budget": 10000,
+      "err_uniform": 1.3153594673283064,
+      "err_strat": 0.368830099127508,
+      "cov_uniform": 55,
+      "cov_strat": 66
+    },
+    {
+      "budget": 20000,
+      "err_uniform": 0.6324930655900427,
+      "err_strat": 0.5911715010410452,
+      "cov_uniform": 61,
+      "cov_strat": 66
+    },
+    {
+      "budget": 40000,
+      "err_uniform": 0.6041550618231011,
+      "err_strat": 0.5367431141985141,
+      "cov_uniform": 61,
+      "cov_strat": 66
+    },
+    {
+      "budget": 80000,
+      "err_uniform": 0.8024554566664924,
+      "err_strat": 0.4295266094588785,
+      "cov_uniform": 64,
+      "cov_strat": 66
+    },
+    {
+      "budget": 160000,
+      "err_uniform": 0.8762955772622407,
+      "err_strat": 0.26605270106808,
+      "cov_uniform": 63,
+      "cov_strat": 66
+    }
+  ],
+  "row_saving_fraction": 0.4920634920634921,
+  "sketch_merge_exact": {
+    "median": true,
+    "distinct": true
+  },
+  "median_abs_err_linear_bins": 0.2012098039110281,
+  "median_abs_err_log_bins": 1.3192658394918693,
+  "exact_resumption": true
+}

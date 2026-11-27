@@ -1,0 +1,90 @@
+{
+  "sweep": [
+    {
+      "p_idempotent": 0.0,
+      "conservative_s": 23.449421933108106,
+      "value_aware_s": 23.449421933108106,
+      "saved_frac": 0.0,
+      "conservative_cells": 7.8,
+      "value_cells": 7.8
+    },
+    {
+      "p_idempotent": 0.15,
+      "conservative_s": 28.481862612323262,
+      "value_aware_s": 23.676853758120764,
+      "saved_frac": 0.16870416515960274,
+      "conservative_cells": 9.625,
+      "value_cells": 8.025
+    },
+    {
+      "p_idempotent": 0.3,
+      "conservative_s": 29.933912733501767,
+      "value_aware_s": 22.0422894126723,
+      "saved_frac": 0.26363487430085386,
+      "conservative_cells": 10.25,
+      "value_cells": 7.625
+    },
+    {
+      "p_idempotent": 0.45,
+      "conservative_s": 26.84101024882161,
+      "value_aware_s": 18.07076520597314,
+      "saved_frac": 0.3267479488121543,
+      "conservative_cells": 9.125,
+      "value_cells": 5.95
+    },
+    {
+      "p_idempotent": 0.6,
+      "conservative_s": 24.52325084438951,
+      "value_aware_s": 13.726705339232007,
+      "saved_frac": 0.4402575161697032,
+      "conservative_cells": 8.275,
+      "value_cells": 4.775
+    },
+    {
+      "p_idempotent": 0.75,
+      "conservative_s": 24.037035820402895,
+      "value_aware_s": 9.17833624015122,
+      "saved_frac": 0.6181585654433918,
+      "conservative_cells": 7.85,
+      "value_cells": 3.075
+    }
+  ],
+  "payoff": [
+    {
+      "hash_cost": 0.0,
+      "value_aware_s": 24.144479273883995,
+      "conservative_s": 30.507122604297656,
+      "wins": true
+    },
+    {
+      "hash_cost": 0.01,
+      "value_aware_s": 24.222979273883993,
+      "conservative_s": 30.507122604297656,
+      "wins": true
+    },
+    {
+      "hash_cost": 0.05,
+      "value_aware_s": 24.536979273883993,
+      "conservative_s": 30.507122604297656,
+      "wins": true
+    },
+    {
+      "hash_cost": 0.1,
+      "value_aware_s": 24.92947927388399,
+      "conservative_s": 30.507122604297656,
+      "wins": true
+    },
+    {
+      "hash_cost": 0.25,
+      "value_aware_s": 26.10697927388399,
+      "conservative_s": 30.507122604297656,
+      "wins": true
+    },
+    {
+      "hash_cost": 0.5,
+      "value_aware_s": 28.069479273883992,
+      "conservative_s": 30.507122604297656,
+      "wins": true
+    }
+  ]
+}
