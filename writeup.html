@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reuse That Is Wrong Rather Than Stale · Research Projects</title>
+<meta name="description" content="Research project: Reuse That Is Wrong Rather Than Stale">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="--accent:var(--ink-g)">
+<div class="topbar"><div class="topbar-inner">
+  <a class="back" href="../">← All projects</a>
+  <nav></nav>
+</div></div>
+<div class="container hero">
+  <h1>Reuse That Is Wrong Rather Than Stale</h1>
+  <p class="lede">Checkpointed sample state, and the price of correct dependency tracking.</p>
+  
+  <div class="downloads"><a class="dl-btn" href="report.pdf">Full report (PDF)</a><a class="dl-btn" href="architecture.pdf">Architecture diagram (PDF)</a><a class="dl-btn" href="README.md">Raw README (Markdown)</a></div>
+</div><div class="container content"><p>Notebook state-reuse systems skip recomputation by tracking which cells depend on which. A tracker that <strong>under</strong>-approximates those dependencies returns stale values with no error raised. This measures how often that is actually wrong, first in simulation and then on real executed Python.</p>
+<p><img src="architecture.png" alt="Architecture diagram" loading="lazy"></p>
+<h3 id="the-question">The question</h3>
+<p>Most work on reuse asks how much a conservative invalidation policy wastes. Being too conservative is, at worst, slow. The dangerous direction is the other one. A tracker that misses an edge is too permissive, and then reuse is not stale, it is <strong>wrong</strong>: the session restores, every cell shows a cached value, nothing errors, and the numbers are silently incorrect.</p>
+<p>Notebooks are full of edges a name-based tracker can miss: in-place mutation, module-level state, a file read, an internal library cache.</p>
+<h3 id="what-it-found">What it found</h3>
+<p><strong>In simulation, a modest miss rate corrupts a lot of sessions.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>probability a cell has a missed dependency</th><th>sessions silently wrong</th><th>worst session</th></tr></thead><tbody><tr><td>0.00</td><td>0.0%</td><td>0 cells</td></tr><tr><td>0.02</td><td>7.0%</td><td>7 cells</td></tr><tr><td><strong>0.05</strong></td><td><strong>19.3%</strong></td><td><strong>16 cells</strong></td></tr><tr><td>0.10</td><td>29.7%</td><td>18 cells</td></tr><tr><td>0.20</td><td>50.7%</td><td>12 cells</td></tr></tbody></table></div>
+<p>At a 5% miss rate, one session in five returns at least one silently wrong value. A single missed edge corrupts a mean of 0.17 cells and a maximum of six, so the damage is usually small and occasionally severe.</p>
+<p><strong>That miss rate is an assumption, so the second arm removes it.</strong> Running actual Python cells with a real AST read/write analysis, <strong>9 of 10</strong> watched values come back silently wrong, and the causes are five nameable blind spots of name-based analysis: aliasing, item assignment, attribute assignment, mutating method calls, and <code>globals()</code> indirection.</p>
+<p><strong>Repairing what is statically repairable is possible, and it costs.</strong> Handling the three tractable patterns takes corruption from 9 of 10 down to <strong>4 of 10</strong>, and raises recomputation from <strong>28% to 72%</strong> of cells. Aliasing and <code>globals()</code> defeat every static strategy for structural reasons, not for want of effort: the information a sound analysis would need is not in the source text.</p>
+<p>So correct reuse is not free and is not fully achievable statically. The useful output is the map of which patterns are fixable and at what recomputation price.</p>
+<p><img src="figure_realexec.png" alt="Silent corruption under real execution" loading="lazy"></p>
+<h3 id="the-approximate-query-arm">The approximate-query arm</h3>
+<p>The companion strand treats the sample itself as checkpointable state: a query's sampling progress is saved, and a later query resumes from it rather than restarting. On a 2M-row generated table and on KDD Cup 99 (494,021 rows, 66 service groups), resumption saves <strong>49.2%</strong> of rows drawn against a restart.</p>
+<p>The honest framing is that "resume rather than restart" is standard practice in online aggregation, so that saving is a property of incremental sampling and not of this design. What the project adds is the <strong>associativity condition</strong>: a precise statement of which aggregates can be resumed exactly and which cannot. <code>SUM</code>, <code>COUNT</code> and <code>MEAN</code> merge exactly. <code>MEDIAN</code> and <code>COUNT DISTINCT</code> do not: the histogram is bin-limited at 2.89% error and HyperLogLog is probabilistic at 0.03% here, with variance that grows for small groups.</p>
+<h3 id="scope">Scope</h3>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>real-execution arm</strong></td><td>5 hand-built sessions, 25 cells, real <code>exec</code> and real AST analysis</td></tr><tr><td><strong>simulation arm</strong></td><td>random dependency DAGs, 40 cells, 300 sessions per rate</td></tr><tr><td><strong>AQP arm</strong></td><td>2M-row generated table, plus KDD Cup 99 (494,021 rows, 66 service groups)</td></tr><tr><td><strong>shows</strong></td><td>silent corruption is real, with concrete wrong values, and which patterns are statically fixable at what cost</td></tr><tr><td><strong>does not show</strong></td><td>behaviour in a real Jupyter kernel, or on notebooks from the wild</td></tr></tbody></table></div>
+<h3 id="running-it">Running it</h3>
+<pre><code>pip install numpy matplotlib
+python experiment_realexec.py    # real execution, real AST analysis (start here)
+python experiment_silent.py      # how often reuse is wrong rather than stale
+python experiment.py             # resumable AQP checkpoint
+python experiment_joins.py       # does the checkpoint survive joins
+python experiment_real.py        # real-data arm
+python experiment_reuse.py       # value-aware reuse</code></pre>
+<div class="table-wrap"><table><thead><tr><th>script</th><th>runtime</th><th>outputs</th></tr></thead><tbody><tr><td><code>experiment_realexec.py</code></td><td><strong>&lt;10 s</strong></td><td><code>results_realexec.json</code>, <code>figure_realexec.png</code></td></tr><tr><td><code>experiment_silent.py</code></td><td>~1 min</td><td><code>results_silent.json</code>, <code>figure_silent.png</code></td></tr><tr><td><code>experiment.py</code></td><td>~30 s</td><td><code>results.json</code>, <code>figure_aqp.png</code></td></tr><tr><td><code>experiment_joins.py</code></td><td>~2 min</td><td><code>results_joins.json</code>, <code>figure_joins.png</code></td></tr><tr><td><code>experiment_real.py</code></td><td>~2 min</td><td><code>results_real.json</code>, <code>figure_real_aqp.png</code></td></tr><tr><td><code>experiment_reuse.py</code></td><td>~1 min</td><td><code>results_reuse.json</code>, <code>figure_reuse.png</code></td></tr></tbody></table></div>
+<p>CPU only. <code>experiment_realexec.py</code> needs only the standard library plus numpy and gives the headline result in ten seconds.</p>
+<h3 id="full-write-up">Full write-up</h3>
+<p>The complete report, with the five blind spots worked through in code, the repair-cost analysis and the associativity condition, is in <strong><a href="report.pdf">report.pdf</a></strong>. The architecture diagram is also available as <a href="architecture.pdf">architecture.pdf</a>. The report’s closing section states the limitations of every result in full.</p><h2 id="result-figures">Result figures</h2><p>Plots produced by the experiment scripts in this folder, referenced from the full report.</p><div class="figs"><figure class="fig-card"><img src="figure_aqp.png" alt="Aqp" loading="lazy"><figcaption>Aqp</figcaption></figure><figure class="fig-card"><img src="figure_joins.png" alt="Joins" loading="lazy"><figcaption>Joins</figcaption></figure><figure class="fig-card"><img src="figure_real_aqp.png" alt="Real aqp" loading="lazy"><figcaption>Real aqp</figcaption></figure><figure class="fig-card"><img src="figure_realexec.png" alt="Realexec" loading="lazy"><figcaption>Realexec</figcaption></figure><figure class="fig-card"><img src="figure_reuse.png" alt="Reuse" loading="lazy"><figcaption>Reuse</figcaption></figure><figure class="fig-card"><img src="figure_silent.png" alt="Silent" loading="lazy"><figcaption>Silent</figcaption></figure></div></div><footer><div class="container">
+  Nine research projects &middot; built as static pages from each project's README.
+</div></footer>
+</body>
+</html>
